@@ -1,0 +1,17 @@
+name: mcp_api_codegen
+description: MCP server that accepts API routes, authenticates, calls each route with a session token, parses JSON responses, and generates Dart data classes.
+version: 0.0.1
+# repository: https://github.com/my_org/my_repo
+
+environment:
+  sdk: ^3.12.2
+
+# Add regular dependencies here.
+dependencies:
+  args: ^2.7.0
+  http: ^1.6.0
+  mcp_server: ^2.0.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
