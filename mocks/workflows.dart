@@ -45,7 +45,7 @@ class Trigger {
       type$: json['type'] as String?,
       source: json['source'] as String?,
       events: (json['events'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      conditions: json['conditions'] as Conditions?,
+      conditions: json['conditions'] != null ? Conditions.fromJson(json['conditions'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -54,7 +54,7 @@ class Trigger {
       'type': type$,
       'source': source,
       'events': events,
-      'conditions': conditions,
+      'conditions': conditions?.toJson(),
     };
   }
 }
@@ -199,10 +199,10 @@ class Workflow {
       id: json['id'] as String?,
       name: json['name'] as String?,
       enabled: json['enabled'] as bool?,
-      trigger: json['trigger'] as Trigger?,
+      trigger: json['trigger'] != null ? Trigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
       steps: (json['steps'] as List<dynamic>?)?.map((e) => Step.fromJson(e as Map<String, dynamic>)).toList(),
-      lastRun: json['lastRun'] as LastRun?,
-      stats: json['stats'] as Stats?,
+      lastRun: json['lastRun'] != null ? LastRun.fromJson(json['lastRun'] as Map<String, dynamic>) : null,
+      stats: json['stats'] != null ? Stats.fromJson(json['stats'] as Map<String, dynamic>) : null,
       createdAt: json['createdAt'] as String?,
       updatedAt: json['updatedAt'] as String?,
     );
@@ -213,10 +213,10 @@ class Workflow {
       'id': id,
       'name': name,
       'enabled': enabled,
-      'trigger': trigger,
+      'trigger': trigger?.toJson(),
       'steps': steps,
-      'lastRun': lastRun,
-      'stats': stats,
+      'lastRun': lastRun?.toJson(),
+      'stats': stats?.toJson(),
       'createdAt': createdAt,
       'updatedAt': updatedAt,
     };

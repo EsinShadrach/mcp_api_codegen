@@ -147,6 +147,7 @@ class $className {
         jsonKey: key,
         isNullable: false,
         isList: false,
+        isObject: true,
       );
     }
 
@@ -259,7 +260,7 @@ class $className {
           '?.map((e) => e as $innerType)'
           '.toList(),',
         );
-      } else if (field.type.contains('.') && !field.type.startsWith('List<')) {
+      } else if (field.isObject) {
         buffer.writeln(
           "      $escapedName: $jsonAccess != null"
           ' ? ${field.type}.fromJson($jsonAccess as Map<String, dynamic>)'
@@ -294,7 +295,7 @@ class $className {
         buffer.writeln(
           "      '${field.jsonKey}': $escapedName,",
         );
-      } else if (field.type.contains('.') && !field.type.startsWith('List<')) {
+      } else if (field.isObject) {
         buffer.writeln(
           "      '${field.jsonKey}': $escapedName?.toJson(),",
         );
@@ -317,6 +318,7 @@ class _FieldInfo {
   final bool isNullable;
   final bool isList;
   final bool isObjectList;
+  final bool isObject;
 
   const _FieldInfo({
     required this.name,
@@ -325,6 +327,7 @@ class _FieldInfo {
     required this.isNullable,
     required this.isList,
     this.isObjectList = false,
+    this.isObject = false,
   });
 }
 

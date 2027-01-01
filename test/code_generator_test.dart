@@ -36,6 +36,25 @@ void main() {
       expect(result, contains('final Data? data;'));
     });
 
+    test('reads and writes a nested object through its own class', () {
+      final generator = DartCodeGenerator(className: 'Team');
+      final result = generator.generate({
+        'name': 'Engineering',
+        'lead': {'id': 'usr_002', 'name': 'Alice'},
+      });
+
+      expect(
+        result,
+        contains(
+          "lead: json['lead'] != null"
+          " ? Lead.fromJson(json['lead'] as Map<String, dynamic>)"
+          ' : null,',
+        ),
+      );
+      expect(result, contains("'lead': lead?.toJson(),"));
+      expect(result, isNot(contains("json['lead'] as Lead?")));
+    });
+
     test('generates class with list of objects', () {
       final generator = DartCodeGenerator(className: 'UsersResponse');
       final result = generator.generate({

@@ -78,16 +78,16 @@ class Preferences {
   factory Preferences.fromJson(Map<String, dynamic> json) {
     return Preferences(
       theme: json['theme'] as String?,
-      notifications: json['notifications'] as Notifications?,
-      editor: json['editor'] as Editor?,
+      notifications: json['notifications'] != null ? Notifications.fromJson(json['notifications'] as Map<String, dynamic>) : null,
+      editor: json['editor'] != null ? Editor.fromJson(json['editor'] as Map<String, dynamic>) : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'theme': theme,
-      'notifications': notifications,
-      'editor': editor,
+      'notifications': notifications?.toJson(),
+      'editor': editor?.toJson(),
     };
   }
 }
@@ -160,7 +160,7 @@ class UserProfileResponse {
       department: json['department'] as String?,
       title: json['title'] as String?,
       permissions: (json['permissions'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      preferences: json['preferences'] as Preferences?,
+      preferences: json['preferences'] != null ? Preferences.fromJson(json['preferences'] as Map<String, dynamic>) : null,
       mfaEnabled: json['mfaEnabled'] as bool?,
       lastLogin: json['lastLogin'] as String?,
       recentActivity: (json['recentActivity'] as List<dynamic>?)?.map((e) => RecentActivity.fromJson(e as Map<String, dynamic>)).toList(),
@@ -177,7 +177,7 @@ class UserProfileResponse {
       'department': department,
       'title': title,
       'permissions': permissions,
-      'preferences': preferences,
+      'preferences': preferences?.toJson(),
       'mfaEnabled': mfaEnabled,
       'lastLogin': lastLogin,
       'recentActivity': recentActivity,

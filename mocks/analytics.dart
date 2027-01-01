@@ -189,21 +189,21 @@ class Metrics {
 
   factory Metrics.fromJson(Map<String, dynamic> json) {
     return Metrics(
-      activeUsers: json['activeUsers'] as ActiveUsers?,
-      apiRequests: json['apiRequests'] as ApiRequests?,
-      avgResponseTime: json['avgResponseTime'] as AvgResponseTime?,
-      errorRate: json['errorRate'] as ErrorRate?,
-      totalRevenue: json['totalRevenue'] as TotalRevenue?,
+      activeUsers: json['activeUsers'] != null ? ActiveUsers.fromJson(json['activeUsers'] as Map<String, dynamic>) : null,
+      apiRequests: json['apiRequests'] != null ? ApiRequests.fromJson(json['apiRequests'] as Map<String, dynamic>) : null,
+      avgResponseTime: json['avgResponseTime'] != null ? AvgResponseTime.fromJson(json['avgResponseTime'] as Map<String, dynamic>) : null,
+      errorRate: json['errorRate'] != null ? ErrorRate.fromJson(json['errorRate'] as Map<String, dynamic>) : null,
+      totalRevenue: json['totalRevenue'] != null ? TotalRevenue.fromJson(json['totalRevenue'] as Map<String, dynamic>) : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'activeUsers': activeUsers,
-      'apiRequests': apiRequests,
-      'avgResponseTime': avgResponseTime,
-      'errorRate': errorRate,
-      'totalRevenue': totalRevenue,
+      'activeUsers': activeUsers?.toJson(),
+      'apiRequests': apiRequests?.toJson(),
+      'avgResponseTime': avgResponseTime?.toJson(),
+      'errorRate': errorRate?.toJson(),
+      'totalRevenue': totalRevenue?.toJson(),
     };
   }
 }
@@ -298,8 +298,8 @@ class AnalyticsResponse {
 
   factory AnalyticsResponse.fromJson(Map<String, dynamic> json) {
     return AnalyticsResponse(
-      period: json['period'] as Period?,
-      metrics: json['metrics'] as Metrics?,
+      period: json['period'] != null ? Period.fromJson(json['period'] as Map<String, dynamic>) : null,
+      metrics: json['metrics'] != null ? Metrics.fromJson(json['metrics'] as Map<String, dynamic>) : null,
       dailyBreakdown: (json['dailyBreakdown'] as List<dynamic>?)?.map((e) => DailyBreakdown.fromJson(e as Map<String, dynamic>)).toList(),
       topEndpoints: (json['topEndpoints'] as List<dynamic>?)?.map((e) => TopEndpoint.fromJson(e as Map<String, dynamic>)).toList(),
     );
@@ -307,8 +307,8 @@ class AnalyticsResponse {
 
   Map<String, dynamic> toJson() {
     return {
-      'period': period,
-      'metrics': metrics,
+      'period': period?.toJson(),
+      'metrics': metrics?.toJson(),
       'dailyBreakdown': dailyBreakdown,
       'topEndpoints': topEndpoints,
     };
