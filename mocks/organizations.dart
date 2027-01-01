@@ -107,9 +107,9 @@ class Billing {
       cycle: json['cycle'] as String?,
       currency: json['currency'] as String?,
       nextInvoice: json['nextInvoice'] as String?,
-      monthlyQuota: json['monthlyQuota'] as MonthlyQuota?,
-      usage: json['usage'] as Usage?,
-      paymentMethod: json['paymentMethod'] as PaymentMethod?,
+      monthlyQuota: json['monthlyQuota'] != null ? MonthlyQuota.fromJson(json['monthlyQuota'] as Map<String, dynamic>) : null,
+      usage: json['usage'] != null ? Usage.fromJson(json['usage'] as Map<String, dynamic>) : null,
+      paymentMethod: json['paymentMethod'] != null ? PaymentMethod.fromJson(json['paymentMethod'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -118,9 +118,9 @@ class Billing {
       'cycle': cycle,
       'currency': currency,
       'nextInvoice': nextInvoice,
-      'monthlyQuota': monthlyQuota,
-      'usage': usage,
-      'paymentMethod': paymentMethod,
+      'monthlyQuota': monthlyQuota?.toJson(),
+      'usage': usage?.toJson(),
+      'paymentMethod': paymentMethod?.toJson(),
     };
   }
 }
@@ -183,7 +183,7 @@ class Settings {
       darkModeDefault: json['darkModeDefault'] as bool?,
       timezone: json['timezone'] as String?,
       locales: (json['locales'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      featureFlags: json['featureFlags'] as FeatureFlags?,
+      featureFlags: json['featureFlags'] != null ? FeatureFlags.fromJson(json['featureFlags'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -194,7 +194,7 @@ class Settings {
       'darkModeDefault': darkModeDefault,
       'timezone': timezone,
       'locales': locales,
-      'featureFlags': featureFlags,
+      'featureFlags': featureFlags?.toJson(),
     };
   }
 }
@@ -256,10 +256,10 @@ class Organization {
       name: json['name'] as String?,
       slug: json['slug'] as String?,
       plan: json['plan'] as String?,
-      billing: json['billing'] as Billing?,
-      settings: json['settings'] as Settings?,
+      billing: json['billing'] != null ? Billing.fromJson(json['billing'] as Map<String, dynamic>) : null,
+      settings: json['settings'] != null ? Settings.fromJson(json['settings'] as Map<String, dynamic>) : null,
       createdAt: json['createdAt'] as String?,
-      owner: json['owner'] as Owner?,
+      owner: json['owner'] != null ? Owner.fromJson(json['owner'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -269,10 +269,10 @@ class Organization {
       'name': name,
       'slug': slug,
       'plan': plan,
-      'billing': billing,
-      'settings': settings,
+      'billing': billing?.toJson(),
+      'settings': settings?.toJson(),
       'createdAt': createdAt,
-      'owner': owner,
+      'owner': owner?.toJson(),
     };
   }
 }

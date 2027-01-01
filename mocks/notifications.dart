@@ -88,7 +88,7 @@ class Notification {
       severity: json['severity'] as String?,
       read: json['read'] as bool?,
       actions: (json['actions'] as List<dynamic>?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-      source: json['source'] as Source?,
+      source: json['source'] != null ? Source.fromJson(json['source'] as Map<String, dynamic>) : null,
       createdAt: json['createdAt'] as String?,
     );
   }
@@ -102,7 +102,7 @@ class Notification {
       'severity': severity,
       'read': read,
       'actions': actions,
-      'source': source,
+      'source': source?.toJson(),
       'createdAt': createdAt,
     };
   }
@@ -185,16 +185,16 @@ class NotificationsResponse {
   factory NotificationsResponse.fromJson(Map<String, dynamic> json) {
     return NotificationsResponse(
       notifications: (json['notifications'] as List<dynamic>?)?.map((e) => Notification.fromJson(e as Map<String, dynamic>)).toList(),
-      pagination: json['pagination'] as Pagination?,
-      filters: json['filters'] as Filters?,
+      pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
+      filters: json['filters'] != null ? Filters.fromJson(json['filters'] as Map<String, dynamic>) : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'notifications': notifications,
-      'pagination': pagination,
-      'filters': filters,
+      'pagination': pagination?.toJson(),
+      'filters': filters?.toJson(),
     };
   }
 }
